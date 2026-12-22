@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070d1f" />
+  <title>Polar Quest – The Molecular World</title>
+
+  <!-- Google Fonts: Futuristic Science Style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Latar Belakang Animasi Futuristik -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. SPLASH SCREEN
+       ========================================================= -->
+  <section id="view-splash" class="view active splash-view">
+    <div class="splash-card">
+      <div class="atom-loader" aria-hidden="true">
+        <div class="orbit orbit-1"><span class="electron"></span></div>
+        <div class="orbit orbit-2"><span class="electron"></span></div>
+        <div class="orbit orbit-3"><span class="electron"></span></div>
+        <div class="nucleus">δ+ / δ-</div>
+      </div>
+      <h1 class="splash-title">POLAR <span>QUEST</span></h1>
+      <p class="splash-subtitle">The Molecular World</p>
+      <div class="progress-track">
+        <div id="splash-progress-bar" class="progress-fill"></div>
+      </div>
+      <p id="splash-status" class="splash-status">Memuat Laboratorium Molekul...</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HEADER GLOBAL (Tampil setelah Splash Screen)
+       ========================================================= -->
+  <header id="app-header" class="app-header hidden">
+    <div class="header-left">
+      <button id="btn-header-home" class="brand-btn" title="Kembali ke Beranda">
+        <span class="brand-icon">⚛</span>
+        <span class="brand-text">POLAR<span>QUEST</span></span>
+      </button>
+    </div>
+    <div class="header-stats">
+      <div class="stat-pill stat-level" title="Level Pemain">
+        <span>LVL</span>
+        <strong id="hud-level">1</strong>
+      </div>
+      <div class="stat-pill stat-xp" title="Pengalaman (XP)">
+        <span>✨</span>
+        <strong id="hud-xp">0</strong>
+      </div>
+      <div class="stat-pill stat-coin" title="Koin Lab">
+        <span>🪙</span>
+        <strong id="hud-coins">0</strong>
+      </div>
+      <button id="btn-open-profile" class="avatar-btn" title="Profil Pemain">
+        <span id="hud-avatar">🧪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CONTAINER UTAMA SEMUA HALAMAN
+       ========================================================= -->
+  <main id="app-main" class="app-main hidden">
+
+    <!-- 2. HOME PAGE -->
+    <section id="view-home" class="view">
+      <div class="hero-panel">
+        <div class="hero-content">
+          <span class="badge-chip">FUTURISTIC CHEMISTRY LAB</span>
+          <h2>Jelajahi Dunia <span class="gradient-text">Kepolaran Molekul</span></h2>
+          <p>
+            Kuasai ikatan kovalen, elektronegativitas, teori VSEPR, bentuk molekul, dan resultan momen dipol
+            melalui misi interaktif, laboratorium virtual, dan pertarungan boss molekul.
+          </p>
+          <div class="hero-actions">
+            <button id="btn-home-play" class="btn btn-primary btn-lg">
+              🚀 Mulai Misi
+            </button>
+            <button id="btn-home-dashboard" class="btn btn-secondary btn-lg">
+              📊 Dashboard
+            </button>
+            <button id="btn-home-materials" class="btn btn-outline btn-lg">
+              📘 Materi Belajar
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="molecule-preview-card">
+            <div class="molecule-badge">H₂O • POLAR</div>
+            <div class="hero-svg-wrap" id="hero-molecule-svg" aria-label="Ilustrasi molekul air H2O">
+              <svg viewBox="0 0 220 180" class="mol-svg">
+                <line x1="110" y1="68" x2="62" y2="128" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
+                <line x1="110" y1="68" x2="158" y2="128" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="94" cy="40" r="6" fill="#a855f7"/>
+                <circle cx="110" cy="34" r="6" fill="#a855f7"/>
+                <circle cx="126" cy="40" r="6" fill="#a855f7"/>
+                <circle cx="110" cy="48" r="6" fill="#a855f7"/>
+                <circle cx="110" cy="68" r="26" fill="url(#gradO)" stroke="#fff" stroke-width="2"/>
+                <text x="110" y="75" text-anchor="middle" fill="#fff" font-weight="800" font-size="20">O</text>
+                <circle cx="62" cy="128" r="18" fill="url(#gradH)" stroke="#fff" stroke-width="2"/>
+                <text x="62" y="134" text-anchor="middle" fill="#07111f" font-weight="800" font-size="16">H</text>
+                <circle cx="158" cy="128" r="18" fill="url(#gradH)" stroke="#fff" stroke-width="2"/>
+                <text x="158" y="134" text-anchor="middle" fill="#07111f" font-weight="800" font-size="16">H</text>
+                <defs>
+                  <radialGradient id="gradO"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#6d28d9"/></radialGradient>
+                  <radialGradient id="gradH"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#67e8f9"/></radialGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="mol-caption">Bentuk Bengkok (V) • 2 PEB • μ ≠ 0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h3>Mode Permainan & Eksplorasi</h3>
+        <p>Pilih aktivitas laboratorium untuk mengumpulkan XP, Koin, dan Badge.</p>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card" data-nav="adventure">
+          <div class="mode-icon icon-blue">🧭</div>
+          <h4>Molecular Adventure</h4>
+          <p>Selesaikan misi bertahap untuk membuka level baru dari dasar hingga ahli.</p>
+          <span class="mode-meta" id="home-adv-progress">0/4 Level</span>
+        </button>
+        <button class="mode-card" data-nav="lab">
+          <div class="mode-icon icon-cyan">🔬</div>
+          <h4>Molecule Lab</h4>
+          <p>Amati 9 molekul penting: bentuk VSEPR, PEB, dan kepolarannya.</p>
+          <span class="mode-meta">9 Molekul</span>
+        </button>
+        <button class="mode-card" data-nav="sorter">
+          <div class="mode-icon icon-purple">🧲</div>
+          <h4>Polar Sorter</h4>
+          <p>Game drag & drop memilah molekul ke zona Polar atau Nonpolar.</p>
+          <span class="mode-meta">Timer & Skor</span>
+        </button>
+        <button class="mode-card" data-nav="battle">
+          <div class="mode-icon icon-blue">⚔️</div>
+          <h4>Chemistry Battle</h4>
+          <p>Tantangan cepat melawan waktu dan nyawa dengan pembahasan ilmiah.</p>
+          <span class="mode-meta">Bonus XP & Koin</span>
+        </button>
+        <button class="mode-card mode-card-boss" data-nav="boss">
+          <div class="mode-icon icon-boss">👑</div>
+          <h4>Final Molecular Boss</h4>
+          <p>Kalahkan Boss Dipol Raksasa dengan menguasai seluruh konsep kepolaran.</p>
+          <span class="mode-meta" id="home-boss-status">Terkunci</span>
+        </button>
+        <button class="mode-card" data-nav="achievements">
+          <div class="mode-icon icon-cyan">🏆</div>
+          <h4>Achievement & Badge</h4>
+          <p>Lihat koleksi lencana kehormatan dari seluruh pencapaianmu.</p>
+          <span class="mode-meta" id="home-badge-progress">0 Badge</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. DASHBOARD PEMAIN -->
+    <section id="view-dashboard" class="view">
+      <div class="page-header">
+        <div>
+          <h2>Dashboard Ilmuwan</h2>
+          <p>Ringkasan progres belajar, statistik permainan, dan akses cepat misi.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-nav="home">← Beranda</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="glass-card stat-box">
+          <span class="stat-label">Level Saat Ini</span>
+          <strong id="dash-level" class="stat-value">1</strong>
+          <small id="dash-rank" class="stat-sub">Asisten Lab</small>
+        </div>
+        <div class="glass-card stat-box">
+          <span class="stat-label">Total XP</span>
+          <strong id="dash-xp" class="stat-value cyan">0</strong>
+          <div class="mini-progress"><div id="dash-xp-bar" class="mini-progress-fill"></div></div>
+        </div>
+        <div class="glass-card stat-box">
+          <span class="stat-label">Koin Laboratorium</span>
+          <strong id="dash-coins" class="stat-value purple">0</strong>
+          <small class="stat-sub">Untuk membeli Hint</small>
+        </div>
+        <div class="glass-card stat-box">
+          <span class="stat-label">Akurasi Jawaban</span>
+          <strong id="dash-accuracy" class="stat-value">0%</strong>
+          <small id="dash-answered" class="stat-sub">0 benar / 0 soal</small>
+        </div>
+      </div>
+
+      <div class="dashboard-split">
+        <div class="glass-card">
+          <h3>Progres Misi & Modul</h3>
+          <div class="progress-list">
+            <div class="progress-row">
+              <span>Materi Dipelajari</span>
+              <strong id="dash-materials-count">0 / 9</strong>
+            </div>
+            <div class="progress-track"><div id="dash-materials-bar" class="progress-fill"></div></div>
+
+            <div class="progress-row">
+              <span>Molekul Diamati (Lab)</span>
+              <strong id="dash-lab-count">0 / 9</strong>
+            </div>
+            <div class="progress-track"><div id="dash-lab-bar" class="progress-fill"></div></div>
+
+            <div class="progress-row">
+              <span>Level Adventure Selesai</span>
+              <strong id="dash-adv-count">0 / 4</strong>
+            </div>
+            <div class="progress-track"><div id="dash-adv-bar" class="progress-fill"></div></div>
+
+            <div class="progress-row">
+              <span>Achievement Terbuka</span>
+              <strong id="dash-badge-count">0 / 6</strong>
+            </div>
+            <div class="progress-track"><div id="dash-badge-bar" class="progress-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3>Riwayat Skor Terbaik</h3>
+          <ul class="score-list">
+            <li><span>🧭 Molecular Adventure</span><strong id="dash-best-adv">0 pts</strong></li>
+            <li><span>🧲 Polar Sorter</span><strong id="dash-best-sorter">0 pts</strong></li>
+            <li><span>⚔️ Chemistry Battle</span><strong id="dash-best-battle">0 pts</strong></li>
+            <li><span>👑 Final Molecular Boss</span><strong id="dash-best-boss">Belum Kalah</strong></li>
+          </ul>
+          <div class="quick-links">
+            <button class="btn btn-primary btn-sm" data-nav="adventure">Lanjut Adventure</button>
+            <button class="btn btn-secondary btn-sm" data-nav="materials">Buka Materi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROFIL PEMAIN -->
+    <section id="view-profile" class="view">
+      <div class="page-header">
+        <div>
+          <h2>Profil Pemain</h2>
+          <p>Kelola identitas ilmuwanmu dan data penyimpanan lokal.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-nav="dashboard">← Dashboard</button>
+      </div>
+
+      <div class="profile-grid">
+        <div class="glass-card profile-card">
+          <div class="profile-avatar-large" id="profile-avatar-display">🧪</div>
+          <h3 id="profile-name-display">Ilmuwan Muda</h3>
+          <p id="profile-title-display" class="badge-chip">Asisten Lab</p>
+          <p class="profile-meta">Total Permainan Selesai: <strong id="profile-games-played">0</strong></p>
+        </div>
+
+        <div class="glass-card">
+          <h3>Ubah Identitas</h3>
+          <form id="profile-form" class="form-stack">
+            <label for="input-player-name">Nama Pemain</label>
+            <input type="text" id="input-player-name" maxlength="20" placeholder="Masukkan namamu..." required />
+
+            <label>Pilih Avatar</label>
+            <div class="avatar-picker" id="avatar-picker">
+              <button type="button" class="avatar-option selected" data-avatar="🧪">🧪</button>
+              <button type="button" class="avatar-option" data-avatar="⚗️">⚗️</button>
+              <button type="button" class="avatar-option" data-avatar="🧬">🧬</button>
+              <button type="button" class="avatar-option" data-avatar="⚛️">⚛️</button>
+              <button type="button" class="avatar-option" data-avatar="🔬">🔬</button>
+              <button type="button" class="avatar-option" data-avatar="🚀">🚀</button>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">💾 Simpan Profil</button>
+              <button type="button" id="btn-reset-progress" class="btn btn-danger">🗑️ Reset Progres</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LEARNING MATERIALS -->
+    <section id="view-materials" class="view">
+      <div class="page-header">
+        <div>
+          <h2>Learning Materials</h2>
+          <p>Pelajari 9 topik utama kepolaran molekul untuk mendapatkan XP tambahan.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-nav="home">← Beranda</button>
+      </div>
+
+      <div class="materials-layout">
+        <div id="materials-list" class="materials-list">
+          <!-- Diisi dinamis oleh js/app.js dari js/data.js -->
+        </div>
+        <article id="material-reader" class="glass-card material-reader">
+          <div class="reader-empty">
+            <span class="empty-icon">📘</span>
+            <h3>Pilih Topik Pembelajaran</h3>
+            <p>Klik salah satu materi di sebelah kiri untuk mulai membaca.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. MOLECULAR ADVENTURE -->
+    <section id="view-adventure" class="view">
+      <div class="page-header">
+        <div>
+          <h2>Molecular Adventure</h2>
+          <p>Selesaikan misi di setiap sektor untuk membuka level berikutnya.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-nav="home">← Beranda</button>
+      </div>
+
+      <!-- Pilihan Level Adventure -->
+      <div id="adventure-levels" class="levels-grid">
+        <!-- Diisi dinamis oleh js/app.js -->
+      </div>
+
+      <!-- Arena Kuis Adventure (tampil saat level dipilih) -->
+      <div id="adventure-stage" class="game-stage hidden">
+        <div class="game-hud">
+          <div class="hud-chip" id="adv-hud-level">Level 1</div>
+          <div class="hud-chip">⏱ <strong id="adv-timer">30</strong>s</div>
+          <div class="hud-chip">❤️ <strong id="adv-lives">3</strong></div>
+          <div class="hud-chip">⭐ <strong id="adv-score">0</strong></div>
+          <button id="btn-adv-hint" class="btn btn-hint btn-sm">💡 Hint (15 🪙)</button>
+          <button id="btn-adv-exit" class="btn btn-outline btn-sm">Keluar</button>
+        </div>
+        <div class="glass-card quiz-card">
+          <div class="quiz-meta">
+            <span id="adv-q-progress">Soal 1 / 5</span>
+            <span class="badge-chip" id="adv-q-topic">Konsep Dasar</span>
+          </div>
+          <h3 id="adv-q-text" class="quiz-question">Pertanyaan akan muncul di sini...</h3>
+          <div id="adv-hint-box" class="hint-box hidden"></div>
+          <div id="adv-options" class="options-grid"></div>
+          <div id="adv-feedback" class="feedback-box hidden"></div>
+          <div class="quiz-actions">
+            <button id="btn-adv-next" class="btn btn-primary hidden">Soal Berikutnya →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MOLECULE LAB -->
+    <section id="view-lab" class="view">
+      <div class="page-header">
+        <div>
+          <h2>Molecule Lab</h2>
+          <p>Pilih molekul untuk menganalisis struktur VSEPR, pasangan elektron bebas (PEB), dan sifat polaritasnya.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-nav="home">← Beranda</button>
+      </div>
+
+      <div id="lab-molecule-pills" class="pill-bar">
+        <!-- Diisi dinamis: H2O, CO2, NH3, CH4, CCl4, BF3, SO2, PCl3, OF2 -->
+      </div>
+
+      <div class="lab-grid">
+        <div class="glass-card lab-canvas-card">
+          <div class="lab-canvas-header">
+            <h3 id="lab-formula">H₂O</h3>
+            <span id="lab-polarity-badge" class="polarity-badge polar">POLAR</span>
+          </div>
+          <div id="lab-svg-viewer" class="lab-svg-viewer">
+            <!-- Visualisasi SVG molekul dirender di sini -->
+          </div>
+          <p id="lab-name" class="lab-mol-name">Air</p>
+        </div>
+
+        <div class="glass-card lab-info-card">
+          <h3>Data Analisis Ilmiah</h3>
+          <div class="lab-data-grid">
+            <div class="lab-data-item">
+              <span>Bentuk Molekul</span>
+              <strong id="lab-shape">Bengkok (V)</strong>
+            </div>
+            <div class="lab-data-item">
+              <span>PEB pada Atom Pusat</span>
+              <strong id="lab-peb">2</strong>
+            </div>
+            <div class="lab-data-item">
+              <span>PEI (Ikatan)</span>
+              <strong id="lab-pei">2</strong>
+            </div>
+            <div class="lab-data-item">
+              <span>Resultan Momen Dipol</span>
+              <strong id="lab-dipole">μ ≠ 0</strong>
+            </div>
+            <div class="lab-data-item">
+              <span>Tipe VSEPR</span>
+              <strong id="lab-vsepr">AX₂E₂</strong>
+            </div>
+            <div class="lab-data-item">
+              <span>Sudut Ikatan</span>
+              <strong id="lab-angle">~104,5°</strong>
+            </div>
+          </div>
+          <div class="lab-explanation">
+            <h4>Penjelasan Kepolaran</h4>
+            <p id="lab-desc">Pilih molekul untuk melihat penjelasan lengkapnya.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. POLAR SORTER (DRAG & DROP) -->
+    <section id="view-sorter" class="view">
+      <div class="page-header">
+        <div>
+          <h2>Polar Sorter</h2>
+          <p>Seret (drag & drop) atau klik kartu molekul ke zona Polar atau Nonpolar sebelum waktu habis!</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-nav="home">← Beranda</button>
+      </div>
+
+      <div id="sorter-intro" class="glass-card intro-center">
+        <div class="empty-icon">🧲</div>
+        <h3>Siap Memilah 9 Molekul?</h3>
+        <p>Tarik setiap molekul ke tabung yang benar. Tersedia mode sentuh/klik juga untuk pengguna HP Android.</p>
+        <button id="btn-sorter-start" class="btn btn-primary btn-lg">Mulai Polar Sorter</button>
+      </div>
+
+      <div id="sorter-stage" class="hidden">
+        <div class="game-hud">
+          <div class="hud-chip">⏱ <strong id="sorter-timer">60</strong>s</div>
+          <div class="hud-chip">❤️ <strong id="sorter-lives">3</strong></div>
+          <div class="hud-chip">⭐ <strong id="sorter-score">0</strong></div>
+          <div class="hud-chip">📦 Sisa: <strong id="sorter-remaining">9</strong></div>
+          <button id="btn-sorter-hint" class="btn btn-hint btn-sm">💡 Hint (15 🪙)</button>
+        </div>
+
+        <div id="sorter-hint-box" class="hint-box hidden"></div>
+        <div id="sorter-feedback" class="feedback-box hidden"></div>
+
+        <div class="sorter-arena">
+          <div class="drop-zone drop-polar" data-zone="Polar" id="zone-polar">
+            <h4>⚡ MOLEKUL POLAR</h4>
+            <p>Asimetris • μ ≠ 0</p>
+            <div class="dropped-list" id="dropped-polar"></div>
+          </div>
+
+          <div class="glass-card sorter-deck">
+            <p class="deck-label">Pilih / Seret Molekul:</p>
+            <div id="sorter-current-card" class="draggable-mol" draggable="true">
+              H₂O
+            </div>
+            <div class="tap-sort-actions">
+              <button id="btn-sort-polar" class="btn btn-secondary btn-sm">← Polar</button>
+              <button id="btn-sort-nonpolar" class="btn btn-outline btn-sm">Nonpolar →</button>
+            </div>
+          </div>
+
+          <div class="drop-zone drop-nonpolar" data-zone="Nonpolar" id="zone-nonpolar">
+            <h4>⚖️ MOLEKUL NONPOLAR</h4>
+            <p>Simetris • μ = 0</p>
+            <div class="dropped-list" id="dropped-nonpolar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CHEMISTRY BATTLE -->
+    <section id="view-battle" class="view">
+      <div class="page-header">
+        <div>
+          <h2>Chemistry Battle</h2>
+          <p>Uji kecepatan dan ketepatan analisis molekulmu untuk mendapatkan skor tinggi!</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-nav="home">← Beranda</button>
+      </div>
+
+      <div id="battle-intro" class="glass-card intro-center">
+        <div class="empty-icon">⚔️</div>
+        <h3>Arena Duel Reaksi</h3>
+        <p>Jawab 8 pertanyaan acak seputar ikatan polar, VSEPR, dan momen dipol. Kamu punya 3 nyawa dan waktu 25 detik per soal!</p>
+        <button id="btn-battle-start" class="btn btn-primary btn-lg">Mulai Pertarungan</button>
+      </div>
+
+      <div id="battle-stage" class="game-stage hidden">
+        <div class="game-hud">
+          <div class="hud-chip">⏱ <strong id="battle-timer">25</strong>s</div>
+          <div class="hud-chip">❤️ <strong id="battle-lives">3</strong></div>
+          <div class="hud-chip">⭐ <strong id="battle-score">0</strong></div>
+          <button id="btn-battle-hint" class="btn btn-hint btn-sm">💡 Hint (15 🪙)</button>
+          <button id="btn-battle-exit" class="btn btn-outline btn-sm">Keluar</button>
+        </div>
+        <div class="glass-card quiz-card">
+          <div class="quiz-meta">
+            <span id="battle-q-progress">Ronde 1 / 8</span>
+            <span class="badge-chip" id="battle-combo">Combo x1</span>
+          </div>
+          <h3 id="battle-q-text" class="quiz-question">Pertanyaan...</h3>
+          <div id="battle-hint-box" class="hint-box hidden"></div>
+          <div id="battle-options" class="options-grid"></div>
+          <div id="battle-feedback" class="feedback-box hidden"></div>
+          <div class="quiz-actions">
+            <button id="btn-battle-next" class="btn btn-primary hidden">Lanjut →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FINAL MOLECULAR BOSS -->
+    <section id="view-boss" class="view">
+      <div class="page-header">
+        <div>
+          <h2>Final Molecular Boss</h2>
+          <p>Kalahkan <strong>Lord Dipol Maximus</strong> dengan menjawab benar pertanyaan tingkat lanjut!</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-nav="home">← Beranda</button>
+      </div>
+
+      <div id="boss-locked" class="glass-card intro-center hidden">
+        <div class="empty-icon">🔒</div>
+        <h3>Arena Boss Masih Terkunci</h3>
+        <p>Selesaikan minimal <strong>Level 1 & Level 2</strong> di Molecular Adventure untuk membuka pertarungan Final Boss.</p>
+        <button class="btn btn-primary" data-nav="adventure">Pergi ke Molecular Adventure</button>
+      </div>
+
+      <div id="boss-intro" class="glass-card intro-center">
+        <div class="boss-emblem">👑</div>
+        <h3>Lord Dipol Maximus</h3>
+        <p>HP Boss: 100 • Nyawa Pemain: 4 • Jawaban benar memberikan serangan energi ke Boss!</p>
+        <button id="btn-boss-start" class="btn btn-primary btn-lg">⚔️ Tantang Final Boss</button>
+      </div>
+
+      <div id="boss-stage" class="game-stage hidden">
+        <div class="boss-health-panel glass-card">
+          <div class="boss-bar-header">
+            <span>👑 Lord Dipol Maximus</span>
+            <strong id="boss-hp-text">100 / 100 HP</strong>
+          </div>
+          <div class="progress-track boss-track">
+            <div id="boss-hp-bar" class="boss-hp-fill"></div>
+          </div>
+        </div>
+
+        <div class="game-hud">
+          <div class="hud-chip">⏱ <strong id="boss-timer">30</strong>s</div>
+          <div class="hud-chip">❤️ <strong id="boss-lives">4</strong></div>
+          <div class="hud-chip">⭐ <strong id="boss-score">0</strong></div>
+          <button id="btn-boss-hint" class="btn btn-hint btn-sm">💡 Hint (15 🪙)</button>
+        </div>
+
+        <div class="glass-card quiz-card">
+          <h3 id="boss-q-text" class="quiz-question">Pertanyaan Boss...</h3>
+          <div id="boss-hint-box" class="hint-box hidden"></div>
+          <div id="boss-options" class="options-grid"></div>
+          <div id="boss-feedback" class="feedback-box hidden"></div>
+          <div class="quiz-actions">
+            <button id="btn-boss-next" class="btn btn-primary hidden">Serang Lagi →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. ACHIEVEMENT & BADGE -->
+    <section id="view-achievements" class="view">
+      <div class="page-header">
+        <div>
+          <h2>Achievement & Badge</h2>
+          <p>Kumpulkan seluruh lencana dengan menuntaskan eksperimen dan misi Polar Quest.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-nav="home">← Beranda</button>
+      </div>
+
+      <div id="achievements-grid" class="achievements-grid">
+        <!-- Diisi dinamis oleh js/app.js -->
+      </div>
+    </section>
+
+    <!-- 12. HALAMAN HASIL PERMAINAN -->
+    <section id="view-result" class="view">
+      <div class="glass-card result-card">
+        <div id="result-icon" class="result-icon">🎉</div>
+        <h2 id="result-title">Misi Selesai!</h2>
+        <p id="result-subtitle" class="result-subtitle">Kerja bagus, Ilmuwan!</p>
+
+        <div class="result-stats">
+          <div class="result-stat-item">
+            <span>Skor Akhir</span>
+            <strong id="result-score">0</strong>
+          </div>
+          <div class="result-stat-item">
+            <span>XP Didapat</span>
+            <strong id="result-xp" class="cyan">+0</strong>
+          </div>
+          <div class="result-stat-item">
+            <span>Koin Didapat</span>
+            <strong id="result-coins" class="purple">+0</strong>
+          </div>
+        </div>
+
+        <p id="result-extra" class="result-extra"></p>
+
+        <div class="result-actions">
+          <button id="btn-result-retry" class="btn btn-primary">🔄 Main Lagi</button>
+          <button id="btn-result-dashboard" class="btn btn-secondary">📊 Dashboard</button>
+          <button id="btn-result-home" class="btn btn-outline">🏠 Beranda</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navigasi Bawah Khusus Mobile/Android -->
+  <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Navigasi Utama">
+    <button class="bnav-btn active" data-nav="home"><span>🏠</span><small>Home</small></button>
+    <button class="bnav-btn" data-nav="materials"><span>📘</span><small>Materi</small></button>
+    <button class="bnav-btn" data-nav="adventure"><span>🧭</span><small>Misi</small></button>
+    <button class="bnav-btn" data-nav="lab"><span>🔬</span><small>Lab</small></button>
+    <button class="bnav-btn" data-nav="dashboard"><span>📊</span><small>Stats</small></button>
+  </nav>
+
+  <!-- Toast Notifikasi (Tanpa alert()) -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Urutan Script Wajib -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
